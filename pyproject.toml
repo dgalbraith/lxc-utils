@@ -1,0 +1,63 @@
+[project]
+name = "lxc-utils"
+version = "0.1.0"
+description = "Utilities for remapping UID/GID ranges in LXC container filesystems."
+authors = [
+    {name = "dgalbraith",email = "dg@lbraith.io"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pylibacl>=0.7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/dgalbraith/lxc-utils"
+Repository = "https://github.com/dgalbraith/lxc-utils"
+Issues = "https://github.com/dgalbraith/lxc-utils/issues"
+
+[project.scripts]
+lxc-utils = "lxc_utils:main"
+
+[tool.poetry]
+name = "lxc-utils"
+version = "0.1.0"
+description = "Utilities for remapping UID/GID ranges in LXC container filesystems."
+authors = ["dgalbraith <dg@lbraith.io>"]
+readme = "README.md"
+packages = [{include = "lxc_utils", from = "src"}]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.2"
+black = "^24.0.0"
+isort = "^5.13.0"
+flake8 = "^7.0.0"
+mypy = "^1.11.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
